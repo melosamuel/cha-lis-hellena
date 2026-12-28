@@ -27,7 +27,7 @@ export function buildMessage({ name, message, guests, gifts, date }: Rsvp) {
       `🎁 *E também ${isAlone ? "desejo" : "desejamos"} entregar estes presentes:*`,
       ...chosen.map((g) => `- ${g.name}: ${g.quantity} ${g.quantity === 1 ? "unidade" : "unidades"}`),
     ].join("\n"),
-    `🧸 Neste dia especial, pode contar com a ${isAlone ? "minha" : "nossa"} presença! Até dia ${date}! 🎀`,
+    `🧸 Neste dia especial, pode contar com a ${isAlone ? "minha" : "nossa"} presença!${date ? ` Até dia ${date}!` : ""} 🎀`,
   ].filter(Boolean).join("\n\n");
 }
 

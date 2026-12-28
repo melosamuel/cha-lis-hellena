@@ -15,3 +15,9 @@
 Defina `NEXT_PUBLIC_WHATSAPP_NUMBER` em `.env.local` (modelo em `.env.local.example`): 55 + DDD + número, só dígitos.
 Na hospedagem (ex.: Vercel), cadastre a mesma variável. O valor entra no build, então faça um novo build ao mudar.
 Nada é salvo pelo site: a pessoa precisa tocar em Enviar no WhatsApp.
+
+## Parâmetros de URL
+- `?level=1`: exige 1 fralda. `?level=2`: exige 1 fralda e 1 presente. `?level=3`: mesma exigência, sem data, horário e mapa.
+- `?special=true`: data, horário e mapa incorporado no topo (ignorado no level 3).
+- Combine com `&`, ex.: `/?level=2&special=true`. Sem parâmetros, tudo é opcional.
+- Não é controle de acesso: quem apagar o parâmetro vê a versão padrão.

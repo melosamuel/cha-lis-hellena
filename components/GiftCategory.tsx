@@ -4,13 +4,13 @@ import { parseCatalog, type Item } from "@/lib/csv";
 import QuantitySelector from "./QuantitySelector";
 
 type Props = {
-  title: string; file: string; columns: string[]; layout: "grid" | "scroll";
+  title: string; file: string; columns: string[]; layout: "grid" | "scroll"; required: boolean; onError: () => void;
   quantities: Record<string, number>; onLoad: (items: Item[]) => void; onChange: (id: string, n: number) => void;
 };
 const ROWS_INITIAL = 2; // linhas visíveis no início
 const ROWS_STEP = 4;    // linhas adicionadas a cada "Ver mais"
 
-export default function GiftCategory({ title, file, columns, layout, quantities, onLoad, onChange }: Props) {
+export default function GiftCategory({ title, file, columns, layout, required, onError, quantities, onLoad, onChange }: Props) {
   const [items, setItems] = useState<Item[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [rows, setRows] = useState(ROWS_INITIAL);
@@ -21,7 +21,7 @@ export default function GiftCategory({ title, file, columns, layout, quantities,
   useEffect(() => {
     fetch(file).then((r) => { if (!r.ok) throw new Error(); return r.text(); })
       .then((t) => { const list = parseCatalog(t, columns); setItems(list); onLoad(list); })
-      .catch(() => setFailed(true));
+      .catch(() => { setFailed(true); onError(); });
   }, []); // carrega uma vez
 
   // Descobre quantas colunas o CSS realmente desenhou, para calcular as linhas visíveis
@@ -46,7 +46,7 @@ export default function GiftCategory({ title, file, columns, layout, quantities,
   const hasMore = !!items && layout === "grid" && shown.length < items.length;
 
   return <div className="mt-10">
-    <h3 className="mb-4 text-center font-serif text-3xl font-medium text-wine">{title}</h3>
+    <h3 className="mb-4 text-center font-serif text-3xl font-medium text-wine">{title}{required && <><span aria-hidden="true"> *</span><span className="block font-sans text-base">* Obrigatório: escolha pelo menos 1</span></>}</h3>
     {failed ? <p role="alert" className="card text-center">Não conseguimos carregar esta lista agora. Recarregue a página. Você pode confirmar presença mesmo assim.</p>
       : !items ? <p className="text-center">Carregando sugestões…</p>
       : layout === "scroll" ? <>
