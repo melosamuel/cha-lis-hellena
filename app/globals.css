@@ -1,0 +1,13 @@
+@import "tailwindcss";
+@theme { --color-wine:#9d4866; --color-rose:#b4607c; --color-plum:#55414a; --color-blush:#fbeef1;
+  --font-serif:"Cormorant Garamond",serif; --font-script:"Parisienne",cursive; --font-sans:"Patrick Hand",sans-serif; }
+html { scroll-behavior:smooth; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+body { @apply bg-blush text-plum font-sans text-lg; overflow-wrap:anywhere;
+  background-image:radial-gradient(#fff 2px,transparent 3px),radial-gradient(#ecc77766 2px,transparent 3px); background-size:90px 110px,170px 190px; }
+:focus-visible { outline:3px solid var(--color-wine); outline-offset:3px; }
+.card { @apply rounded-3xl border border-white bg-white/85 p-5 shadow-[0_10px_30px_-12px_#9d486640]; }
+.btn { @apply inline-flex min-h-12 items-center justify-center rounded-full bg-wine px-7 py-2 text-center text-white disabled:cursor-not-allowed disabled:bg-stone-500; }
+.ghost { @apply border border-wine/30 bg-white text-wine; }
+.title { @apply text-center font-serif text-4xl font-light text-plum sm:text-5xl; }
+.field { @apply mt-1 min-h-12 w-full rounded-2xl border border-rose/50 bg-blush/60 px-4 py-2; }
