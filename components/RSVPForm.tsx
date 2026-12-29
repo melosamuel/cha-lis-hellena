@@ -25,7 +25,8 @@ export default function RSVPForm({ gifts, missing, required, date }: { gifts: Gi
     if (url) window.open(url, "_blank", "noopener,noreferrer");
   }
   return <form noValidate onSubmit={submit} className="card mx-auto max-w-xl !rounded-t-[10rem] !border-4 !border-[#cda574]/60 !pt-20">
-    <h2 className="title">Você vem?</h2>
+    <p className="eyebrow">Passo 2 de 2</p>
+    <h2 id="titulo-confirmar" className="title">Confirme sua presença</h2>
     {field("name", "Seu nome", name, setName)}
     <p className="mt-6 rounded-2xl bg-blush p-3 text-center">As quantidades abaixo são referentes aos acompanhantes, além de você.</p>
     {CATEGORIES.map(([key, plural, single]) => <fieldset key={key} className="mt-4 border-b border-rose/20 pb-4">
@@ -40,6 +41,8 @@ export default function RSVPForm({ gifts, missing, required, date }: { gifts: Gi
       <h3 className="text-xl text-wine">{required ? "Seus mimos" : "Seus presentes (opcional)"}</h3>
       {gifts.length ? <ul>{gifts.map((g) => <li key={g.name}>{g.name}: {g.quantity}</li>)}</ul>
         : <p>{required ? "Nenhum mimo selecionado ainda." : "Nenhum selecionado, e está tudo bem. Sua presença é o que importa."}</p>}
+      {missing.length > 0 && <p className="mt-2 text-red-800">Ainda falta: {missing.join(" e ")}.</p>}
+      <a href="#presentes" className="inline-block min-h-11 py-2 text-wine underline">{gifts.length ? "Alterar presentes" : "Escolher presentes"}</a>
     </div>
     {tried && !ok && <p role="alert" className="mt-4 text-center text-red-800">Faltam alguns nomes. Confira os campos destacados.</p>}
     <button className="btn mt-5 w-full" disabled={!configured}>Confirmar pelo WhatsApp</button>
@@ -48,7 +51,7 @@ export default function RSVPForm({ gifts, missing, required, date }: { gifts: Gi
     <dialog ref={dialog} aria-labelledby="aviso" className="card m-auto w-[min(90vw,24rem)] !bg-white text-center text-plum backdrop:bg-plum/60">
       <h2 id="aviso" className="font-serif text-3xl text-wine">Faltam os mimos</h2>
       <p className="mt-2">Para confirmar, escolha pelo menos {missing.join(" e ")}.</p>
-      <button type="button" className="btn mt-4" onClick={() => { dialog.current?.close(); document.getElementById("presentes")?.scrollIntoView(); }}>Voltar e escolher os mimos</button>
+      <button type="button" className="btn mt-4" onClick={() => { dialog.current?.close(); document.getElementById(missing[0] === "1 fralda" ? "categoria-scroll" : "categoria-grid")?.scrollIntoView(); }}>Voltar e escolher os mimos</button>
     </dialog>
   </form>;
 }

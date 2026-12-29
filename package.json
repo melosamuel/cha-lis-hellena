@@ -1,1 +1,30 @@
-{"name":"cha-lis-hellena","private":true,"scripts":{"dev":"next dev","build":"next build","start":"next start","lint":"tsc --noEmit","test":"node --experimental-strip-types --test tests/*.test.mjs","art":"node scripts/art.mjs"},"dependencies":{"@fontsource/cormorant-garamond":"^6.0.0","@fontsource/parisienne":"^6.0.0","@fontsource/patrick-hand":"^6.0.0","next":"^16.5.3","papaparse":"^5.7.2","react":"^19.3.1","react-dom":"^19.3.1"},"devDependencies":{"@tailwindcss/postcss":"^4.3.5","@types/node":"^26.6.12","@types/papaparse":"^5.5.3","@types/react":"^19.3.4","postcss":"^8.5.35","tailwindcss":"^4.3.5","typescript":"^7.1.2"}}
+{
+  "name":"cha-lis-hellena",
+  "private":true,
+  "scripts":{
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint":"tsc --noEmit",
+    "test":"node --experimental-strip-types --test tests/*.test.mjs",
+    "art":"node scripts/art.mjs"
+  },
+  "dependencies":{
+    "@fontsource/cormorant-garamond":"^6.0.0",
+    "@fontsource/parisienne":"^6.0.0",
+    "@fontsource/patrick-hand":"^6.0.0",
+    "next":"^16.5.3",
+    "papaparse":"^5.7.2",
+    "react":"^19.3.1",
+    "react-dom":"^19.3.1"
+  },
+  "devDependencies":{
+    "@tailwindcss/postcss":"^4.3.5",
+    "@types/node":"^26.6.12",
+    "@types/papaparse":"^5.5.3",
+    "@types/react":"^19.3.4",
+    "postcss":"^8.5.35",
+    "tailwindcss":"^4.3.5",
+    "typescript":"^7.1.2"
+  }
+}

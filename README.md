@@ -6,7 +6,8 @@
 - Produção: `npm run build && npm start`
 
 ## Onde editar
-- Evento (nome, data, horário, mapa): `lib/event.ts`
+- Data, horário e local (botão e mapa embutido): `.env`. Gere um novo build depois.
+- Nome do bebê: `lib/event.ts`
 - Fraldas: `public/data/diapers.csv` (`name,image_url,size`). Um tamanho novo é uma linha nova, ex.: `Fralda XG,/images/catalog/diapers/diaper-xg.svg,XG` (crie também a imagem).
 - Presentes: `public/data/presents.csv` (`name,description,image_url`). Salve em UTF-8 e use aspas em textos com vírgula.
 - Imagens: troque os arquivos em `public/images/`. `npm run art` regera os desenhos originais e sobrescreve arquivos com o mesmo nome.

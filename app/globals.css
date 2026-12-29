@@ -1,9 +1,12 @@
 @import "tailwindcss";
 @theme { --color-wine:#9d4866; --color-rose:#b4607c; --color-plum:#55414a; --color-blush:#fbeef1;
   --font-serif:"Cormorant Garamond",serif; --font-script:"Parisienne",cursive; --font-sans:"Patrick Hand",sans-serif; }
-html { scroll-behavior:smooth; }
+html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+#categoria-scroll, #categoria-grid { scroll-margin-top:0; }
+.band { margin-inline:calc(50% - 50vw); padding:3rem max(1rem, calc(50vw - 50%)); background:#fff9; border-block:1px solid #b4607c33; }
+.eyebrow { text-align:center; color:var(--color-wine); text-transform:uppercase; letter-spacing:.15em; font-size:.95rem; }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-body { @apply bg-blush text-plum font-sans text-lg; overflow-wrap:anywhere;
+body { @apply bg-blush text-plum font-sans text-lg; overflow-wrap:anywhere; overflow-x:clip;
   background-image:radial-gradient(#fff 2px,transparent 3px),radial-gradient(#ecc77766 2px,transparent 3px); background-size:90px 110px,170px 190px; }
 :focus-visible { outline:3px solid var(--color-wine); outline-offset:3px; }
 .card { @apply rounded-3xl border border-white bg-white/85 p-5 shadow-[0_10px_30px_-12px_#9d486640]; }
